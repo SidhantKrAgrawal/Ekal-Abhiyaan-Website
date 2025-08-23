@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<head>
+<link href="https://fonts.googleapis.com/css?family=Roboto+Condensed&amp;display=swap" rel="stylesheet">
+{% load static  %}
+<link href="{% static 'home.css' %}" rel="stylesheet">
+<title>
+Inter/Volunteer Portal</title>
+
+</head>
+
+<body>
+<div class="container">
+    <div class="orange_box">
+        <button class = "Nav_button Home_button" id ="homeButton" href = "{% url 'home' %}" >  
+          <a href = "{% url 'home' %}"> Home</a>
+        </button>
+
+        
+        <button class = "Nav_button about_button" id ="homeButton" href = "www.google.com" >
+          <a  href = "https://www.ekal.org/in">Who We are</a>
+        </button>
+
+        <button class = "Nav_button student_button" href = "{% url 'register' 'student' %}" >
+          <a href = "{% url 'register' 'student' %}">Student</a>
+        </button>
+
+        <button class = "Nav_button admin_button" href = "www.google.com" >
+          <a href = "{% url 'home' %}">Admin</a>
+        </button>
+
+        <button class = "Nav_button mentor_button" href = "www.google.com" >
+          <a href = "{% url 'home' %}">Mentor</a>
+        </button>
+
+    </div>
+
+    <div class = "bg_image_home">
+        <img src="{% static 'home2.png' %}" alt="Image"> 
+        <div class = "home_buttons-container1">
+          <p class = "heading">Bringing Education and Empowerment to Remote Rural India</p>
+          <p class = "sub"> An education revolution bringing literacy to 3 million rural children</p> 
+        </div>
+        
+        
+        <div class = "home_buttons-container">
+            <a class= "home_buttons non_login" href="{% url 'register' 'student' %}">Register as a student</a>
+            <a class= "home_buttons non_login" href="{% url 'register' 'mentor' %}">Register as a mentor</a>
+            <a class= "home_buttons non_login" href="{% url 'register' 'admin' %}">Register as an admin</a>
+            <a class= "home_buttons login" href="{% url 'login' %}"> Login </a>
+        </div>
+    </div>
+
+    <div class="ekal_logo_holder_box1">
+    </div>
+    <!-- <div class="top_white">
+    </div> -->
+    <div class="ekal_logo_holder_box2">
+    </div>
+    <div class="ekal_logo">  
+    </div>
+    
+    <!-- Base page over, now the actual content of page -->
+
+    <!-- Page Title Here (the one to be shown in grey box) -->
+    <!-- <div class = "title_div">
+      <span class="page_title">
+          WELCOME
+      </span> 
+    </div>  -->
+
+
+
+
+    
+
+    
+</div>
+</body>
+</html>
+
+

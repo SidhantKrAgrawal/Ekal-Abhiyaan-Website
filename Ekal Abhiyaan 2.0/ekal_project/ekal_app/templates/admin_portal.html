@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<head>
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed&amp;display=swap" rel="stylesheet">
+  {% load static  %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+    <link rel="stylesheet" href="{% static 'admin_portal.css'%}">
+  </head>
+
+<body>
+  <div class="container">
+    <div class="orange_box">
+      <button class = "Nav_button Home_button" id ="homeButton" href = "{% url 'home' %}" >
+          <a href = "{% url 'home' %}"> Home</a>
+      </button>
+
+      
+      <button class = "Nav_button about_button" id ="homeButton" href = "www.google.com" >
+        <a  href = "https://www.ekal.org/in">Who We are</a>
+      </button>
+
+      <button class = "Nav_button student_button" href = "{% url 'register' 'student' %}" >
+        <a href = "{% url 'register' 'student' %}">Student</a>
+      </button>
+
+      <button class = "Nav_button admin_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Admin</a>
+      </button>
+
+      <button class = "Nav_button mentor_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Mentor</a>
+      </button>
+
+    </div>
+
+      <div class="grey_box"></div>
+      <div class="ekal_logo_holder_box1"></div>
+      <div class="top_white"></div>
+      <div class="ekal_logo_holder_box2"></div>
+      <div class="ekal_logo"></div>
+    </div>
+    
+    <!-- Base page over, now the actual content of page -->
+
+
+    
+    <div class = "register_page_image">
+    </div>
+
+    
+
+<!-- Page Title Here (the one to be shown in grey box) -->
+<div class = "title_div">
+  <span class="page_title">
+      ADMIN PORTAL
+  </span> 
+</div> 
+    
+<div class = "form-container">
+  <!-- Section 1 -->
+<h2 class = "app">Applications</h2>
+<div class = "box">
+<table class = "content1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Contact Number</th>
+      <th>Address</th>
+      <th>City</th>
+      <th>State</th>
+      <th>Pincode</th>
+      <th>Date of Birth</th>
+      <th>Gender</th>
+      <th>Course Name</th>
+      <th>Institute Name</th>
+      <th>Expected Year</th>
+      <th>Occupation</th>
+      <th>Work Experience</th>
+      <th>Current Company</th>
+      <th>Current Designation</th>
+      <th>Preferred Position</th>
+      <th>Preferred City</th>
+      <th>Change Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for application in applications %}
+    <tr>
+      <td>{{ application.name }}</td>
+      <td>{{ application.contact_number }}</td>
+      <td>{{ application.address }}</td>
+      <td>{{ application.city }}</td>
+      <td>{{ application.state }}</td>
+      <td>{{ application.pincode }}</td>
+      <td>{{ application.date_of_birth }}</td>
+      <td>{{ application.gender }}</td>
+      <td>{{ application.course_name }}</td>
+      <td>{{ application.institute_name }}</td>
+      <td>{{ application.expected_year }}</td>
+      <td>{{ application.occupation }}</td>
+      <td>{{ application.work_exp }}</td>
+      <td>{{ application.current_company }}</td>
+      <td>{{ application.current_designation }}</td>
+      <td>{{ application.preferred_position }}</td>
+      <td>{{ application.preferred_city }}</td>
+      <td>
+      
+        <form method="post" action="{% url 'update_status' application.id %}">
+          {% csrf_token %} {{ form_status.as_p }}
+          <input class = "register_button small_button" type="submit" value="Update Status" />
+        </form>
+      </td>
+
+      {% empty %}
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<!-- Section 2 -->
+<h2>Selected Students</h2>
+<div class = "box change_box">
+<table class = "content">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Institute Name</th>
+      <th>Work Experience</th>
+      <th>Occupation</th>
+      <th>Course Name</th>
+      <th>Project</th>
+      <th>Mentor</th>
+      <th>Assign Project and Mentor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in selected_students %}
+    <tr>
+      <td>{{ student.name }}</td>
+      <td>{{ student.institute_name }}</td>
+      <td>{{ student.work_exp }}</td>
+      <td>{{ student.occupation }}</td>
+      <td>{{ student.course_name }}</td>
+      <td>{{ student.project }}</td>
+      <td>{{ student.mentor }}</td>
+      <td>
+        <form
+          method="post"
+          action="{% url 'assign_project_mentor' student.id %}"
+        >
+          {% csrf_token %} {{ form_assign.as_p }}
+          <input type="submit" value="Assign" />
+        </form>
+      </td>
+      {% empty %}
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<!-- Section 3 -->
+<h2>Section 3</h2>
+
+<form method="post">
+  <div class = "csrf">
+    {% csrf_token %} {{ project_mentor_form.as_p }}
+  </div>
+  <button class = "register_button" type="submit">SUBMIT</button>
+</form>
+
+<!-- ... existing HTML above ... -->
+
+<h2>Students Working on the Project Under the Selected Mentor</h3>
+<div class = "box change_box">
+<table class = "content">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Institute Name</th>
+      <th>Work Experience</th>
+      <th>Occupation</th>
+      <th>Course Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in selected_students_section3 %}
+    <tr>
+      <td>{{ student.name }}</td>
+      <td>{{ student.institute_name }}</td>
+      <td>{{ student.work_exp }}</td>
+      <td>{{ student.occupation }}</td>
+      <td>{{ student.course_name }}</td>
+      {% empty %}
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Submitted Reports</h2>
+<div class = "box change_box"> 
+<table class = "content">
+  <thead>
+  <tr>
+    <th>Title</th>
+    <th>Submitted By</th>
+    <th>Project</th>
+    <th>Download</th>
+  </tr>
+  </thead>
+  {% for report in reports %}
+  <tr>
+    <td>{{ report.title }}</td>
+    <td>{{ report.submitted_by.user_profile.user.username }}</td>
+    <td>{{ report.project.title }}</td>
+    <td><a href="{{ report.file.url }}">Download</a></td>
+    {% empty %}
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+      <td class = "empty_entry">-</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<head>
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed&amp;display=swap" rel="stylesheet">
+  {% load static  %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Intern/Volunteer Portal</title>
+    <link rel="stylesheet" href="{% static 'update_status.css'%}">
+  </head>
+
+<body>
+  <div class="container">
+    <div class="orange_box">
+      <button class = "Nav_button Home_button" id ="homeButton" href = "{% url 'home' %}" >
+          <a href = "{% url 'home' %}"> Home</a>
+      </button>
+
+      
+      <button class = "Nav_button about_button" id ="homeButton" href = "www.google.com" >
+        <a  href = "https://www.ekal.org/in">Who We are</a>
+      </button>
+
+      <button class = "Nav_button student_button" href = "{% url 'register' 'student' %}" >
+        <a href = "{% url 'register' 'student' %}">Student</a>
+      </button>
+
+      <button class = "Nav_button admin_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Admin</a>
+      </button>
+
+      <button class = "Nav_button mentor_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Mentor</a>
+      </button>
+
+    </div>
+
+      <div class="grey_box"></div>
+      <div class="ekal_logo_holder_box1"></div>
+      <div class="top_white"></div>
+      <div class="ekal_logo_holder_box2"></div>
+      <div class="ekal_logo"></div>
+    </div>
+    
+    <!-- Base page over, now the actual content of page -->
+
+    <!-- Page Title Here (the one to be shown in grey box) -->
+    <div class = "title_div">
+      <span class="page_title">
+          UPDATE STATUS
+      </span> 
+    </div> 
+
+    
+
+    <form class = "form-container" method="post">
+      <h1>Update Application Status</h1>
+      <div class = "csrf">
+      {% csrf_token %} {{ form.as_p }}
+      </div>
+      <button class = "register_button" type="submit">UPDATE</button>
+    </form>
+
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

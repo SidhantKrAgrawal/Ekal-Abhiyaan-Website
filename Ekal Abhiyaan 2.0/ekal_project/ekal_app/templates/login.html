@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<head>
+<link href="https://fonts.googleapis.com/css?family=Roboto+Condensed&amp;display=swap" rel="stylesheet">
+{% load static  %}
+<link href="{% static 'login.css' %}" rel="stylesheet">
+<title>
+Inter/Volunteer Portal</title>
+</head>
+<body>
+<div class="container">
+    <div class="orange_box">
+        <button class = "Nav_button Home_button" id ="homeButton" href = "{% url 'home' %}" >
+            <a href = "{% url 'home' %}"> Home</a>
+        </button>
+
+        
+        <button class = "Nav_button about_button" id ="homeButton" href = "www.google.com" >
+            <a  href = "https://www.ekal.org/in">Who We are</a>
+          </button>
+
+        <button class = "Nav_button student_button" href = "{% url 'register' 'student' %}" >
+          <a href = "{% url 'register' 'student' %}">Student</a>
+        </button>
+
+        <button class = "Nav_button admin_button" href = "www.google.com" >
+          <a href = "{% url 'home' %}">Admin</a>
+        </button>
+
+        <button class = "Nav_button mentor_button" href = "www.google.com" >
+          <a href = "{% url 'home' %}">Mentor</a>
+        </button>
+
+    </div>
+<div class="grey_box">
+</div>
+<div class="ekal_logo_holder_box1">
+</div>
+<div class="top_white">
+</div>
+<div class="ekal_logo_holder_box2">
+</div>
+<div class="ekal_logo">  
+</div>
+
+<!-- Base Page code above this -->
+
+<div class = "login_page_image">
+    <p class = "heading">Join us in facilitating the process of empowering rural & tribal communities 
+        based on the conceptof social, economic & gender equality
+    </p>
+    
+</div>
+
+<div class = "title_div">
+    <span class="page_title">
+        LOG IN
+    </span> 
+</div> 
+<div class = "login_box">
+    
+    
+    <div class="username_box">
+    </div>
+    <div class="username_icon_box">
+    </div>
+    <div class="username_image">
+    </div>
+    <!-- <div class = "username_placeholder">
+    <input placeholder = "Username" id="username" class = "input_username">
+    </div> -->
+    <div class="passowrd_icon_box">
+    </div>
+    <div class="password_box">
+    </div>
+    <form class = "csrf_login" method="post" action="{% url 'login' %}">
+            {% csrf_token %} {{ form.as_p }}
+        <button type = "submit" class="login_button"> 
+            LOG IN
+        </button>
+    </form>
+    
+    <div class="password_icon">
+    </div>
+    <!-- <div class = "password_placeholder" >
+        <input placeholder = "Password" id="passowrd" class = "input_password">
+    </div> -->
+</div>
+</div>
+</body>
+</html>

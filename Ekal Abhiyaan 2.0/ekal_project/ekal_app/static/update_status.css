@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+  }
+  body {
+    font-size: 14px;
+  }
+  html, body, .container {
+    margin: 0;
+    padding: 0;
+    overflow-x:hidden;
+    overflow-y:visible;
+  }
+  
+  /* Apply a box-sizing reset to all elements (optional) */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  .container {
+    width: 100%;
+    height: 300px;
+    background: rgba(255,255,255,1);
+    opacity: 1;
+    position: relative;
+    top: 0px;
+    left: 0px;
+    overflow: hidden;
+  }
+  
+  .grey_box {
+    width: 100%;
+    height: 102px;
+    background: rgba(239,239,238,1);
+    opacity: 1;
+    position: absolute;
+    top: 137px;
+    left: 0px;
+    overflow: hidden;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  .orange_box {
+    width: 100%;
+    height: 69px;
+    background: #f0582a;
+    opacity: 1;
+    position: absolute;
+    top: 68px;
+    left: 0px;
+    overflow: hidden;
+  }
+  .ekal_logo_holder_box1 {
+    width: 189px;
+    height: 100px;
+    background: rgba(255,255,255,1);
+    opacity: 1;
+    position: absolute;
+    top: 53px;
+    left: 0px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+  .top_white {
+    width: 100%;
+    height: 69px;
+    background: rgba(255,255,255,1);
+    opacity: 1;
+    position: relative;
+    top: 0px;
+    left: 0px;
+    overflow: hidden;
+  }
+  .ekal_logo_holder_box2 {
+    width: 100px;
+    height: 42px;
+    background: rgba(255,255,255,1);
+    opacity: 1;
+    position: absolute;
+    top: 78px;
+    left: 135px;
+    transform: rotate(-72deg);
+    overflow: hidden;
+    box-shadow: 0px 3px 1px rgba(0, 0, 0, 0.04);
+  }
+  .ekal_logo {
+    width: 120px;
+    height: 114px;
+    background: url("v6_39.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 1;
+    position: absolute;
+    top: 23px;
+    left: 60px;
+    overflow: hidden;
+  }
+  .page_title {
+    width: 235px;
+  color: #333333;
+  position: absolute;
+  top:185px;
+  left: 60px;
+  font-family: Roboto Condensed;
+  font-weight: Bold;
+  font-size: 30px;
+  opacity: 1;
+  text-align: left;
+  }
+  
+  
+  
+  
+  .title_box{
+    position: relative;
+  }
+  
+  
+  .Nav_button{
+    display: inline-block;
+    background-color: #f0582a;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Roboto Condensed';
+    font-size: 23px;
+    text-transform: uppercase;
+    font-weight: bold;
+    height: 69px;
+    cursor: pointer;
+    line-height: 50px;
+    transform: skewX(-15deg);
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    position: relative;
+    border: none;
+    box-shadow: 0px 0px 0px rgba(0,0,0,0);
+    overflow: hidden;
+}
+
+.Nav_button a {
+  transform: skewX(15deg);
+  display: inline-block;
+  margin: 0px;
+  font-family: Roboto Condensed;
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  padding: 10px 0px;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  top: -11px;
+
+}
+
+.Nav_button:hover a{
+  color: #283990;
+}
+.Nav_button:hover{
+    background-color: white;
+}
+
+  .Home_button{
+      left: 300px;
+  }
+  
+  .about_button{
+      left: 580px;
+  }
+  
+  .student_button{
+      left: 590px;
+  }
+  
+  .admin_button{
+      left: 600px;
+  }
+  
+  .mentor_button{
+      left: 610px;
+  }
+
+
+  
+  .form-container {
+    width: 90%;
+    margin: 0 auto;
+    height: auto;
+    padding: 20px;
+    border: 1px solid transparent;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    position: relative;
+    top: 9px; 
+    margin-bottom: 75px;
+  }
+
+  h1 {
+    margin-top:15px;
+    font-family: Roboto Condensed;
+  font-weight: bold;
+  font-size: 26px;
+  color: #283990;
+  text-transform: uppercase;
+  }
+
+  
+  .register_button {
+    width: 270px;
+    height: 40px;
+    background: #283990;
+    color:white;
+    opacity: 1;
+    overflow: hidden;
+    border: none;
+    font-family: Roboto Condensed;
+    font-weight: Regular;
+    font-size: 20px;
+    padding-left: 0px;
+    margin-top:10px;
+    opacity: 1;
+    text-align: center;
+    cursor: pointer;
+  }
+  
+  
+  .register_button:hover{
+    background: #3171a8;
+  }
+
+.csrf{
+    font-family: Roboto Condensed;
+    font-size: 20px;
+    color: #333;
+    margin-top:30px;
+    
+
+}
+
+.csrf select{
+  width: auto;
+  margin-left: 10px;
+  min-width: 200px;
+  height: 30px;
+  font-family: Roboto Condensed;
+  background-color: rgba(32, 32, 32, 0.75);
+  border:none;
+  color: white;
+  border-radius: 4px;
+  font-size: 16px;
+}

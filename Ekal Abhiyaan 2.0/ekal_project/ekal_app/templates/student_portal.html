@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<head>
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed&amp;display=swap" rel="stylesheet">
+  {% load static  %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern/Volunteer Portal</title>
+    <link rel="stylesheet" href="{% static 'student_portal.css'%}">
+  </head>
+
+<body>
+  <div class="container">
+    <div class="orange_box">
+      <button class = "Nav_button Home_button" id ="homeButton" href = "{% url 'home' %}" >
+          <a href = "{% url 'home' %}"> Home</a>
+      </button>
+
+      
+      <button class = "Nav_button about_button" id ="homeButton" href = "www.google.com" >
+        <a  href = "https://www.ekal.org/in">Who We are</a>
+      </button>
+
+      <button class = "Nav_button student_button" href = "{% url 'register' 'student' %}" >
+        <a href = "{% url 'register' 'student' %}">Student</a>
+      </button>
+
+      <button class = "Nav_button admin_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Admin</a>
+      </button>
+
+      <button class = "Nav_button mentor_button" href = "www.google.com" >
+        <a href = "{% url 'home' %}">Mentor</a>
+      </button>
+
+    </div>
+
+      <div class="grey_box"></div>
+      <div class="ekal_logo_holder_box1"></div>
+      <div class="top_white"></div>
+      <div class="ekal_logo_holder_box2"></div>
+      <div class="ekal_logo"></div>
+    </div>
+    
+    <!-- Base page over, now the actual content of page -->
+
+    <!-- Page Title Here (the one to be shown in grey box) -->
+    <div class = "title_div">
+      <span class="page_title">
+          STUDENT PORTAL
+      </span> 
+    </div> 
+
+    
+   
+    <div class = "form-container">
+    <h2 class = "app" >Completed Projects</h2>
+    <ul>
+      {% for project in completed_projects %}
+      <li>{{ project.title }}</li>
+      {% empty %}
+      <li>*No Completed Projects*</li>
+      {% endfor %}
+    </ul>
+    
+
+    <h2>Uncompleted Projects</h2>
+    <ul>
+      {% for project in uncompleted_projects %}
+      <li>{{ project.title }}</li>
+      {% empty %}
+      <li>*No Uncompleted Projects*</li>
+      {% endfor %}
+    </ul>
+     
+    </div>
+
+    <div class = "form-container">
+
+    <h2 class = "app" >Completed Tasks</h2>
+    <ul>
+      {% for task in completed_tasks %}
+      <li>{{ task.name }}</li>
+      {% empty %}
+      <li>*No Completed Tasks*</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Uncompleted Tasks</h2>
+    <ul>
+      {% for task in uncompleted_tasks %}
+      <li>{{ task.name }}</li>
+      {% empty %}
+      <li>*No Uncompleted Tasks*</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Your Tasks Details</h2>
+    <div class = "box">
+<table class = content>
+  <thead>
+      <tr>
+        <th>Task</th>
+        <th>Deadline</th>
+        <th>Status</th>
+        <th>Comments</th>
+        <th>Mentor</th>
+      </tr>
+    </thead>
+      {% for task_detail in tasks_details %}
+      <tr>
+        <td>{{ task_detail.name }}</td>
+        <td>{{ task_detail.deadline }}</td>
+        <td>{{ task_detail.status }}</td>
+        <td>{{ task_detail.comments }}</td>
+        <td>{{ task_detail.mentor_name }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">*No Tasks Assigned*</td>
+      </tr>
+      {% endfor %}
+    </table>
+</div>
+
+    <h2>Submit Report</h2>
+    <form method="post" enctype="multipart/form-data">
+      <div class="csrf">
+        <input type="hidden" name="csrfmiddlewaretoken" value="kgL5sHAP04uv0X4jPlg8V1aFR1eKxZBCXML1nWtJ7DwUHCUwA4DeJWCiayWyZORD"> <p>
+      <label for="id_title">Title:</label>
+      <input class="u" type="text" name="title" maxlength="200" required="" id="id_title" fdprocessedid="xtg19">
+      
+      
+    </p>
+  
+    
+    <p>
+      <label  for="id_file">File:</label>
+      <input class = "f" type="file" name="file" required="" id="id_file">
+      
+      
+    </p>
+  
+    
+    <p>
+      <label  for="id_project">Project:</label>
+      <select class = "proj" name="project" required="" id="id_project" fdprocessedid="iv5kupb">
+    <option value="" selected="">---------</option>
+  
+    <option value="2">Project object (2)</option>
+  
+  </select>
+      
+      
+        
+      
+    </p>
+        </div>
+      <button class = "register_button" type="submit">Submit</button>
+    </form>
+  </body>
+    
+</div>
+    
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
